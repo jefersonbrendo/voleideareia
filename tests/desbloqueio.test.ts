@@ -150,6 +150,15 @@ describe('desbloqueio por link: ?desbloquear=SENHA', () => {
     expect(d.listar()).toEqual([])
   })
 
+  it('libera o módulo Brincadeiras pelo link, sem liberar os outros', () => {
+    const brinc: ModuloConfig = { ...MODULOS[2], hashes: [hashDaSenha('Gama56')] }
+    const d = new Desbloqueio([...MODULOS_TESTE, brinc], armazenamentoFalso())
+    const r = aplicarParametroDeUrl('https://app.exemplo/?desbloquear=gama56#brincadeiras', d)
+    expect(r.liberados.map((m) => m.id)).toEqual(['brincadeiras'])
+    expect(r.urlLimpa).toBe('/#brincadeiras')
+    expect(d.listar()).toEqual(['brincadeiras'])
+  })
+
   it('parâmetro vazio não libera nada', () => {
     const d = novo()
     expect(aplicarParametroDeUrl('https://app.exemplo/?desbloquear=', d).liberados).toEqual([])

@@ -75,6 +75,25 @@ export const MODULOS: readonly ModuloConfig[] = [
       'Agilidade e mobilidade para fazer na sala de casa',
     ],
   },
+  {
+    id: 'brincadeiras',
+    nome: 'Brincadeiras e Jogos Recreativos',
+    nomeCurto: 'Brincadeiras',
+    descricao:
+      'Jogos e brincadeiras prontas para fazer uma aula diferente, quebrar a rotina dos treinos e descontrair toda a turma.',
+    icone: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
+    cor: 'g-prep',
+    rota: 'brincadeiras',
+    rotas: ['brincadeiras', 'brincadeira'],
+    preco: '[PREENCHER]',
+    checkoutUrl: '[PREENCHER]',
+    hashes: ['7663f1f044beb8933ec806192033eeeb43e1bf58b2ecb2722302c47b3114e2f2'],
+    exemplos: [
+      'Selva de Areia: a queimada da praia, com muita correria e risada',
+      'Volençol: as duplas jogam com um lençol e a bola voa de um lado para o outro',
+      'Saque vendado: a turma guia o colega de olhos fechados',
+    ],
+  },
 ]
 
 /** Textos da seção dos order bumps na tela inicial (valem para todos os módulos, atuais e futuros). */

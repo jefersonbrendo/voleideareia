@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { MODULOS, type ModuloConfig } from '../src/config/modulos'
+import { BRINCADEIRAS } from '../src/data/brincadeiras'
 import { TREINO_CASA } from '../src/data/treinoCasa'
 import { Desbloqueio, type Armazenamento } from '../src/lib/desbloqueio'
 import { hashDaSenha } from '../src/lib/senha'
@@ -14,6 +15,7 @@ import { reiniciarFiltros } from '../src/ui/treinoCasa'
 const MODULOS_TESTE: readonly ModuloConfig[] = [
   { ...MODULOS[0], id: 'competicao', hashes: [hashDaSenha('Alfa12')] },
   { ...MODULOS[1], id: 'treino_casa', hashes: [hashDaSenha('Beta34')] },
+  { ...MODULOS[2], id: 'brincadeiras', hashes: [hashDaSenha('Gama56')] },
 ]
 
 function criarContexto() {
@@ -144,7 +146,7 @@ describe('cards de bônus na tela inicial', () => {
     const { ctx, irPara } = criarContexto()
     const main = montarHome(ctx)
     const tiles = main.querySelectorAll('.sec-tile')
-    expect(tiles).toHaveLength(2)
+    expect(tiles).toHaveLength(3)
     // fica no topo da home, antes do banner
     expect(main.querySelector('.page-home')?.firstElementChild?.getAttribute('data-cda')).toBe('bonus')
     expect(main.querySelector('.cda-bonus + .hero')).not.toBeNull()
@@ -165,7 +167,7 @@ describe('cards de bônus na tela inicial', () => {
       'Recursos extras para deixar suas aulas mais dinâmicas. Já comprou? Toque no card e digite a senha que você recebeu.',
     )
     const etiquetas = [...main.querySelectorAll('.sec-tile .sec-abrev')].map((e) => e.textContent)
-    expect(etiquetas).toEqual(['EXTRA', 'EXTRA'])
+    expect(etiquetas).toEqual(['EXTRA', 'EXTRA', 'EXTRA'])
     expect(main.textContent).not.toContain('BÔNUS')
   })
 
@@ -192,7 +194,7 @@ describe('configurações', () => {
   it('lista os módulos e desbloqueia pelo campo "Tenho uma senha"', () => {
     const { ctx, renderizar } = criarContexto()
     const tela = montar(renderRota(ctx, { name: 'configuracoes' }))
-    expect(tela.querySelectorAll('.cda-linha')).toHaveLength(2)
+    expect(tela.querySelectorAll('.cda-linha')).toHaveLength(3)
     expect(tela.textContent).toContain('Bloqueado')
     digitarEEnviar(tela.querySelector('form') as HTMLFormElement, 'BETA34')
     expect(ctx.desbloqueio.estaDesbloqueado('treino_casa')).toBe(true)
@@ -349,5 +351,84 @@ describe('seção Treino em Casa', () => {
     const { ctx, irPara } = liberada()
     montar(renderRota(ctx, { name: 'casa-ex', id: '9999' }))
     expect(irPara).toHaveBeenCalledWith('casa')
+  })
+})
+
+describe('módulo Brincadeiras', () => {
+  const brinc = MODULOS_TESTE[2]
+
+  it('bloqueado: lista e detalhe mostram a tela de bloqueio com exemplos, preço e checkout', () => {
+    const { ctx } = criarContexto()
+    for (const rota of [{ name: 'brincadeiras' }, { name: 'brincadeira', id: 'selva-de-areia' }]) {
+      const tela = montar(renderRota(ctx, rota))
+      expect(tela.textContent).toContain(brinc.nome)
+      for (const e of brinc.exemplos) expect(tela.textContent).toContain(e)
+      const comprar = tela.querySelector('a.cda-btn.pri') as HTMLAnchorElement
+      expect(comprar.textContent).toBe(`Desbloquear por ${brinc.preco}`)
+      expect(comprar.getAttribute('href')).toBe(brinc.checkoutUrl)
+    }
+  })
+
+  it('card na seção "Turbine suas aulas" abre o módulo', () => {
+    const { ctx, irPara } = criarContexto()
+    const main = document.createElement('div')
+    main.innerHTML = '<div class="page page-home"></div>'
+    adicionarCartoesNaHome(ctx, main)
+    const card = main.querySelector('[data-modulo="brincadeiras"]') as HTMLElement
+    expect(card.textContent).toContain('Brincadeiras')
+    card.click()
+    expect(irPara).toHaveBeenCalledWith('brincadeiras')
+  })
+
+  it('senha certa libera só este módulo e abre a lista', () => {
+    const { ctx, irPara } = criarContexto()
+    const tela = montar(renderRota(ctx, { name: 'brincadeiras' }))
+    digitarEEnviar(tela.querySelector('form') as HTMLFormElement, 'gama56')
+    expect(ctx.desbloqueio.estaDesbloqueado('brincadeiras')).toBe(true)
+    expect(ctx.desbloqueio.estaDesbloqueado('competicao')).toBe(false)
+    expect(irPara).toHaveBeenCalledWith('brincadeiras')
+  })
+
+  it('liberado: lista com um card por brincadeira, no formato dos jogos de competição', () => {
+    const { ctx } = criarContexto()
+    ctx.desbloqueio.liberar('brincadeiras')
+    const tela = montar(renderRota(ctx, { name: 'brincadeiras' }))
+    const cards = tela.querySelectorAll('.jogo-card')
+    expect(cards).toHaveLength(BRINCADEIRAS.length)
+    expect(cards[0].querySelector('.jogo-nome')?.textContent).toBe('Selva de Areia')
+    expect(cards[0].querySelector('.jogo-obj')?.textContent).toBe(BRINCADEIRAS[0].resumo)
+    ;(cards[1] as HTMLElement).click()
+    expect(window.location.hash).toBe('#brincadeira-volencol')
+  })
+
+  it('detalhe: passos numerados, informações, variações e dica; sem vídeo, sem player', () => {
+    const { ctx } = criarContexto()
+    ctx.desbloqueio.liberar('brincadeiras')
+    const b = BRINCADEIRAS.find((x) => x.id === 'errou-levou')!
+    const tela = montar(renderRota(ctx, { name: 'brincadeira', id: b.id }))
+    expect(tela.querySelector('.ex-titulo')?.textContent).toBe(b.nome)
+    expect(tela.querySelector('.info-grid')?.textContent).toContain(b.material)
+    expect([...tela.querySelectorAll('.step-text')].map((p) => p.textContent)).toEqual(b.comoJogar)
+    expect(tela.textContent).toContain('Lista de prendas')
+    expect(tela.querySelector('video')).toBeNull()
+    ;(tela.querySelector('[data-k="variar"]') as HTMLElement).click()
+    for (const v of b.variacoes) expect(tela.textContent).toContain(v)
+    expect(tela.textContent).toContain(b.dica)
+  })
+
+  it('detalhe com vídeo mostra o player; id desconhecido volta para a lista', () => {
+    const { ctx, irPara } = criarContexto()
+    ctx.desbloqueio.liberar('brincadeiras')
+    const b = BRINCADEIRAS[0] as { video?: string }
+    const original = b.video
+    b.video = '/brincadeiras/teste.mp4'
+    try {
+      const tela = montar(renderRota(ctx, { name: 'brincadeira', id: BRINCADEIRAS[0].id }))
+      expect(tela.querySelector('video')?.getAttribute('src')).toBe('/brincadeiras/teste.mp4')
+    } finally {
+      b.video = original
+    }
+    montar(renderRota(ctx, { name: 'brincadeira', id: 'nao-existe' }))
+    expect(irPara).toHaveBeenCalledWith('brincadeiras')
   })
 })

@@ -1,6 +1,7 @@
 import type { ModuloConfig } from '../config/modulos'
 import { moduloDaRota, type Rota } from '../lib/rotas'
 import { renderBloqueado } from './bloqueado'
+import { renderBrincadeira, renderListaBrincadeiras } from './brincadeiras'
 import { renderConfiguracoes } from './configuracoes'
 import type { Contexto } from './contexto'
 import { renderExercicioCasa, renderListaTreinoCasa } from './treinoCasa'
@@ -14,6 +15,8 @@ type Desenhar = (ctx: Contexto, modulo: ModuloConfig, rota: Rota) => DocumentFra
 const DESENHO_DOS_MODULOS: Record<string, Desenhar> = {
   treino_casa: (ctx, modulo, rota) =>
     rota.name === 'casa-ex' ? renderExercicioCasa(ctx, modulo, String(rota.id ?? '')) : renderListaTreinoCasa(modulo),
+  brincadeiras: (ctx, modulo, rota) =>
+    rota.name === 'brincadeira' ? renderBrincadeira(ctx, modulo, String(rota.id ?? '')) : renderListaBrincadeiras(modulo),
 }
 
 /**

@@ -1612,6 +1612,7 @@ function getRoute() {
   if (h.startsWith('ex-')) return { name: 'ex', num: parseInt(h.slice(3)) };
   if (h.startsWith('jogo-comp-')) return { name: 'jogo-comp', id: h.slice(10) };
   if (h.startsWith('casa-')) return { name: 'casa-ex', id: h.slice(5) };
+  if (h.startsWith('brincadeira-')) return { name: 'brincadeira', id: h.slice(12) };
   return { name: h };
 }
 function go(hash) { location.hash = hash; }
@@ -2716,7 +2717,7 @@ function updateNavBadge() {
   b.textContent = favorites.size;
 }
 function updateNav(route) {
-  const map = { home: 'home', secao: 'home', ex: 'home', buscar: 'buscar', aulas: 'aulas', favoritos: 'favoritos', 'como-usar': 'como-usar', competicao: 'competicao', 'jogo-comp': 'competicao', placar: 'competicao', casa: 'home', 'casa-ex': 'home', configuracoes: 'home' };
+  const map = { home: 'home', secao: 'home', ex: 'home', buscar: 'buscar', aulas: 'aulas', favoritos: 'favoritos', 'como-usar': 'como-usar', competicao: 'competicao', 'jogo-comp': 'competicao', placar: 'competicao', casa: 'home', 'casa-ex': 'home', brincadeiras: 'home', brincadeira: 'home', configuracoes: 'home' };
   let active = map[route.name] || route.name;
   // Aba que não existe na barra (ex.: Compet. ainda bloqueada) -> destaca Início
   if (!document.querySelector('.nav-item[data-route="' + active + '"]')) active = 'home';

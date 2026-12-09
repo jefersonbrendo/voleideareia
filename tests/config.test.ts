@@ -2,14 +2,16 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { MODULOS } from '../src/config/modulos'
+import { BRINCADEIRAS } from '../src/data/brincadeiras'
 import { CATEGORIAS_CASA, NIVEIS_CASA, TREINO_CASA } from '../src/data/treinoCasa'
 import { sha256Hex } from '../src/lib/sha256'
 
 const RAIZ = join(__dirname, '..')
+const PENDENTE = '[PREENCHER]'
 
 describe('configuração dos módulos', () => {
-  it('tem os dois bônus esperados', () => {
-    expect(MODULOS.map((m) => m.id)).toEqual(['competicao', 'treino_casa'])
+  it('tem os três bônus esperados', () => {
+    expect(MODULOS.map((m) => m.id)).toEqual(['competicao', 'treino_casa', 'brincadeiras'])
   })
 
   it('ids, rotas de entrada e rotas internas não se repetem', () => {
@@ -30,8 +32,9 @@ describe('configuração dos módulos', () => {
     for (const m of MODULOS) {
       expect(m.nome.length).toBeGreaterThan(5)
       expect(m.descricao.length).toBeGreaterThan(20)
-      expect(m.preco).toMatch(/^R\$ \d+,\d{2}$/)
-      expect(m.checkoutUrl).toMatch(/^https:\/\/pay\.lowify\.com\.br\/checkout\?product_id=\w+$/)
+      // '[PREENCHER]' marca preço e checkout que ainda não foram definidos (preencher antes de publicar).
+      if (m.preco !== PENDENTE) expect(m.preco).toMatch(/^R\$ \d+,\d{2}$/)
+      if (m.checkoutUrl !== PENDENTE) expect(m.checkoutUrl).toMatch(/^https:\/\/pay\.lowify\.com\.br\/checkout\?product_id=\w+$/)
       expect(m.exemplos.length).toBeGreaterThanOrEqual(2)
       expect(m.exemplos.length).toBeLessThanOrEqual(3)
     }
@@ -117,5 +120,28 @@ describe('dados do Treino em Casa', () => {
     const texto = readFileSync(join(RAIZ, 'src', 'data', 'treinoCasa.ts'), 'utf8')
     expect(texto).toMatch(/COMO ADICIONAR EXERCÍCIOS/)
     expect(texto).toMatch(/revisão de um profissional/)
+  })
+})
+
+describe('dados das Brincadeiras', () => {
+  it('ids únicos, só com minúsculas, números e hífen (viram o endereço da brincadeira)', () => {
+    const ids = BRINCADEIRAS.map((b) => b.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  })
+
+  it('campos obrigatórios preenchidos, com passos e variações', () => {
+    for (const b of BRINCADEIRAS) {
+      for (const campo of ['nome', 'resumo', 'material', 'jogadores', 'tempo', 'dica'] as const) {
+        expect(b[campo].trim(), `${b.nome}: ${campo}`).not.toBe('')
+      }
+      expect(b.comoJogar.length, b.nome).toBeGreaterThanOrEqual(3)
+      expect(b.variacoes.length, b.nome).toBeGreaterThanOrEqual(1)
+      for (const t of [...b.comoJogar, ...b.variacoes, ...(b.prendas ?? [])]) expect(t.trim(), b.nome).not.toBe('')
+    }
+  })
+
+  it('vídeo, quando existe, é um arquivo do próprio app (pasta public)', () => {
+    for (const b of BRINCADEIRAS) if (b.video) expect(b.video, b.nome).toMatch(/^\/[\w/-]+\.(mp4|webm)$/)
   })
 })
