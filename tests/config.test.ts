@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { MODULOS } from '../src/config/modulos'
@@ -141,7 +141,15 @@ describe('dados das Brincadeiras', () => {
     }
   })
 
-  it('vídeo, quando existe, é um arquivo do próprio app (pasta public)', () => {
-    for (const b of BRINCADEIRAS) if (b.video) expect(b.video, b.nome).toMatch(/^\/[\w/-]+\.(mp4|webm)$/)
+  it('vídeo e capa, quando existem, são arquivos que estão na pasta public', () => {
+    for (const b of BRINCADEIRAS) {
+      if (b.video) expect(b.video, b.nome).toMatch(/^\/[\w/-]+\.(mp4|webm)$/)
+      if (b.capa) expect(b.capa, b.nome).toMatch(/^\/[\w/-]+\.(jpg|webp|png)$/)
+      for (const arquivo of [b.video, b.capa]) if (arquivo) expect(existsSync(join(RAIZ, 'public', arquivo)), arquivo).toBe(true)
+    }
+  })
+
+  it('as 9 brincadeiras têm vídeo e capa', () => {
+    expect(BRINCADEIRAS.filter((b) => b.video && b.capa)).toHaveLength(9)
   })
 })

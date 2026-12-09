@@ -20,6 +20,7 @@
  *  dica ......... uma frase.
  *  video ........ (opcional) caminho de um vídeo SEU dentro de public/, ex.: '/brincadeiras/selva-de-areia.mp4'.
  *                 Sem vídeo, a tela mostra só o texto. Não use vídeo de terceiros.
+ *  capa ......... (opcional) imagem mostrada no lugar do vídeo antes de tocar, ex.: '/brincadeiras/selva-de-areia.jpg'.
  */
 export interface Brincadeira {
   id: string
@@ -33,6 +34,7 @@ export interface Brincadeira {
   variacoes: readonly string[]
   dica: string
   video?: string
+  capa?: string
 }
 
 export const BRINCADEIRAS: readonly Brincadeira[] = [
@@ -55,6 +57,8 @@ export const BRINCADEIRAS: readonly Brincadeira[] = [
       'Use duas bolas ao mesmo tempo para acelerar o jogo.',
     ],
     dica: 'Só vale acertar abaixo da cintura.',
+    video: '/brincadeiras/selva-de-areia.mp4',
+    capa: '/brincadeiras/selva-de-areia.jpg',
   },
   {
     id: 'volencol',
@@ -75,6 +79,8 @@ export const BRINCADEIRAS: readonly Brincadeira[] = [
       'Coloque 3 ou 4 alunos por lençol.',
     ],
     dica: 'Combinem a contagem "1, 2, 3" antes de puxar o lençol.',
+    video: '/brincadeiras/volencol.mp4',
+    capa: '/brincadeiras/volencol.jpg',
   },
   {
     id: 'derrubar-a-cadeira',
@@ -94,6 +100,8 @@ export const BRINCADEIRAS: readonly Brincadeira[] = [
       'O professor muda o alvo de lugar a cada rodada.',
     ],
     dica: 'Para iniciantes, aproxime o alvo da rede.',
+    video: '/brincadeiras/derrubar-a-cadeira.mp4',
+    capa: '/brincadeiras/derrubar-a-cadeira.jpg',
   },
   {
     id: 'desafio-do-cesto',
@@ -113,6 +121,8 @@ export const BRINCADEIRAS: readonly Brincadeira[] = [
       'O cesto vai se afastando a cada acerto.',
     ],
     dica: 'Quem errar três vezes seguidas pode chegar um passo mais perto.',
+    video: '/brincadeiras/desafio-do-cesto.mp4',
+    capa: '/brincadeiras/desafio-do-cesto.jpg',
   },
   {
     id: 'saque-vendado',
@@ -132,6 +142,8 @@ export const BRINCADEIRAS: readonly Brincadeira[] = [
       'O lado de lá fica em silêncio, ou tenta confundir com orientações falsas.',
     ],
     dica: 'Deixe o aluno sentir a bola e a distância da rede antes de vendar.',
+    video: '/brincadeiras/saque-vendado.mp4',
+    capa: '/brincadeiras/saque-vendado.jpg',
   },
   {
     id: 'errou-levou',
@@ -157,6 +169,8 @@ export const BRINCADEIRAS: readonly Brincadeira[] = [
       'O professor também paga quando erra.',
     ],
     dica: 'Prendas sempre leves e que façam todo mundo rir junto, nunca de um aluno.',
+    video: '/brincadeiras/errou-levou.mp4',
+    capa: '/brincadeiras/errou-levou.jpg',
   },
   {
     id: 'jokenpo-na-areia',
@@ -176,6 +190,8 @@ export const BRINCADEIRAS: readonly Brincadeira[] = [
       'Mude o deslocamento a cada rodada: de lado, de costas, saltando.',
     ],
     dica: 'Ótimo para os primeiros minutos da aula.',
+    video: '/brincadeiras/jokenpo-na-areia.mp4',
+    capa: '/brincadeiras/jokenpo-na-areia.jpg',
   },
   {
     id: 'quem-coleta-mais',
@@ -195,6 +211,8 @@ export const BRINCADEIRAS: readonly Brincadeira[] = [
       'Vale "roubar" do balde da outra equipe.',
     ],
     dica: 'Use como aquecimento ou como prêmio no fim da aula.',
+    video: '/brincadeiras/quem-coleta-mais.mp4',
+    capa: '/brincadeiras/quem-coleta-mais.jpg',
   },
   {
     id: 'jogo-da-velha',
@@ -218,5 +236,7 @@ export const BRINCADEIRAS: readonly Brincadeira[] = [
       'Avançados: só vale a peça se a devolução for de toque.',
     ],
     dica: 'Sem arcos, risque os 9 quadrados na areia com o pé; tampinhas ou garrafinhas servem de peça.',
+    video: '/brincadeiras/jogo-da-velha.mp4',
+    capa: '/brincadeiras/jogo-da-velha.jpg',
   },
 ]

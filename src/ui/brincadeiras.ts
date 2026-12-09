@@ -64,7 +64,8 @@ export function renderBrincadeira(ctx: Contexto, modulo: ModuloConfig, id: strin
   page.querySelector('.progresso-txt span')!.textContent = `Brincadeira ${indice + 1} de ${BRINCADEIRAS.length}`
 
   if (b.video) {
-    const video = h('video', { src: b.video, controls: true, playsinline: true, preload: 'metadata', 'aria-label': `Vídeo: ${b.nome}` })
+    // preload 'none': o vídeo só baixa quando a pessoa toca no play (a capa aparece antes).
+    const video = h('video', { src: b.video, poster: b.capa, controls: true, playsinline: true, preload: b.capa ? 'none' : 'metadata', 'aria-label': `Vídeo: ${b.nome}` })
     page.append(h('div', { cls: 'ex-hero' }, h('figure', { cls: 'diag-hero cda-video-brincadeira' }, video)))
   }
 

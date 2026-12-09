@@ -401,7 +401,7 @@ describe('módulo Brincadeiras', () => {
     expect(window.location.hash).toBe('#brincadeira-volencol')
   })
 
-  it('detalhe: passos numerados, informações, variações e dica; sem vídeo, sem player', () => {
+  it('detalhe: passos numerados, informações, variações e dica', () => {
     const { ctx } = criarContexto()
     ctx.desbloqueio.liberar('brincadeiras')
     const b = BRINCADEIRAS.find((x) => x.id === 'errou-levou')!
@@ -410,21 +410,26 @@ describe('módulo Brincadeiras', () => {
     expect(tela.querySelector('.info-grid')?.textContent).toContain(b.material)
     expect([...tela.querySelectorAll('.step-text')].map((p) => p.textContent)).toEqual(b.comoJogar)
     expect(tela.textContent).toContain('Lista de prendas')
-    expect(tela.querySelector('video')).toBeNull()
+    const video = tela.querySelector('video') as HTMLVideoElement
+    expect(video.getAttribute('src')).toBe(b.video)
+    expect(video.getAttribute('poster')).toBe(b.capa)
+    expect(video.getAttribute('preload')).toBe('none')
+    expect(video.hasAttribute('playsinline')).toBe(true)
     ;(tela.querySelector('[data-k="variar"]') as HTMLElement).click()
     for (const v of b.variacoes) expect(tela.textContent).toContain(v)
     expect(tela.textContent).toContain(b.dica)
   })
 
-  it('detalhe com vídeo mostra o player; id desconhecido volta para a lista', () => {
+  it('sem vídeo, a tela mostra só o texto; id desconhecido volta para a lista', () => {
     const { ctx, irPara } = criarContexto()
     ctx.desbloqueio.liberar('brincadeiras')
     const b = BRINCADEIRAS[0] as { video?: string }
     const original = b.video
-    b.video = '/brincadeiras/teste.mp4'
+    b.video = undefined
     try {
       const tela = montar(renderRota(ctx, { name: 'brincadeira', id: BRINCADEIRAS[0].id }))
-      expect(tela.querySelector('video')?.getAttribute('src')).toBe('/brincadeiras/teste.mp4')
+      expect(tela.querySelector('video')).toBeNull()
+      expect(tela.querySelector('.step-list')).not.toBeNull()
     } finally {
       b.video = original
     }

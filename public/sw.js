@@ -38,6 +38,9 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
+  // Vídeos ficam com o navegador: ele pede pedaços (Range) e o iPhone não toca vídeo vindo do cache.
+  if (event.request.headers.has('range') || url.pathname.endsWith('.mp4')) return;
+
   // For navigation (HTML document) requests
   if (event.request.mode === 'navigate') {
     event.respondWith(
