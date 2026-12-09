@@ -89,7 +89,7 @@ export const MODULOS: readonly ModuloConfig[] = [
     checkoutUrl: 'https://pay.lowify.com.br/checkout?product_id=GAOk7M',
     hashes: ['7663f1f044beb8933ec806192033eeeb43e1bf58b2ecb2722302c47b3114e2f2'],
     exemplos: [
-      'Selva de Areia: a queimada da praia, com muita correria e risada',
+      'Selva de Areia: corrida para mergulhar na areia e pegar a bola, com muita risada',
       'Volençol: as duplas jogam com um lençol e a bola voa de um lado para o outro',
       'Saque vendado: a turma guia o colega de olhos fechados',
     ],

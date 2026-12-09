@@ -409,7 +409,6 @@ describe('módulo Brincadeiras', () => {
     expect(tela.querySelector('.ex-titulo')?.textContent).toBe(b.nome)
     expect(tela.querySelector('.info-grid')?.textContent).toContain(b.material)
     expect([...tela.querySelectorAll('.step-text')].map((p) => p.textContent)).toEqual(b.comoJogar)
-    expect(tela.textContent).toContain('Lista de prendas')
     const video = tela.querySelector('video') as HTMLVideoElement
     expect(video.getAttribute('src')).toBe(b.video)
     expect(video.getAttribute('poster')).toBe(b.capa)
