@@ -85,8 +85,8 @@ export const MODULOS: readonly ModuloConfig[] = [
     cor: 'g-prep',
     rota: 'brincadeiras',
     rotas: ['brincadeiras', 'brincadeira'],
-    preco: '[PREENCHER]',
-    checkoutUrl: '[PREENCHER]',
+    preco: 'R$ 8,90',
+    checkoutUrl: 'https://pay.lowify.com.br/checkout?product_id=GAOk7M',
     hashes: ['7663f1f044beb8933ec806192033eeeb43e1bf58b2ecb2722302c47b3114e2f2'],
     exemplos: [
       'Selva de Areia: a queimada da praia, com muita correria e risada',

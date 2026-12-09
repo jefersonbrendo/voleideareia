@@ -7,7 +7,6 @@ import { CATEGORIAS_CASA, NIVEIS_CASA, TREINO_CASA } from '../src/data/treinoCas
 import { sha256Hex } from '../src/lib/sha256'
 
 const RAIZ = join(__dirname, '..')
-const PENDENTE = '[PREENCHER]'
 
 describe('configuração dos módulos', () => {
   it('tem os três bônus esperados', () => {
@@ -32,9 +31,8 @@ describe('configuração dos módulos', () => {
     for (const m of MODULOS) {
       expect(m.nome.length).toBeGreaterThan(5)
       expect(m.descricao.length).toBeGreaterThan(20)
-      // '[PREENCHER]' marca preço e checkout que ainda não foram definidos (preencher antes de publicar).
-      if (m.preco !== PENDENTE) expect(m.preco).toMatch(/^R\$ \d+,\d{2}$/)
-      if (m.checkoutUrl !== PENDENTE) expect(m.checkoutUrl).toMatch(/^https:\/\/pay\.lowify\.com\.br\/checkout\?product_id=\w+$/)
+      expect(m.preco).toMatch(/^R\$ \d+,\d{2}$/)
+      expect(m.checkoutUrl).toMatch(/^https:\/\/pay\.lowify\.com\.br\/checkout\?product_id=\w+$/)
       expect(m.exemplos.length).toBeGreaterThanOrEqual(2)
       expect(m.exemplos.length).toBeLessThanOrEqual(3)
     }
