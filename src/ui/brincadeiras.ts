@@ -65,7 +65,10 @@ export function renderBrincadeira(ctx: Contexto, modulo: ModuloConfig, id: strin
 
   if (b.video) {
     // preload 'none': o vídeo só baixa quando a pessoa toca no play (a capa aparece antes).
-    const video = h('video', { src: b.video, poster: b.capa, controls: true, playsinline: true, preload: b.capa ? 'none' : 'metadata', 'aria-label': `Vídeo: ${b.nome}` })
+    // Os vídeos tocam sempre sem áudio: se a pessoa tentar ligar o som no player, ele volta para mudo.
+    const video = h('video', { src: b.video, poster: b.capa, controls: true, playsinline: true, muted: true, preload: b.capa ? 'none' : 'metadata', 'aria-label': `Vídeo: ${b.nome}` })
+    video.muted = true
+    video.addEventListener('volumechange', () => { if (!video.muted) video.muted = true })
     page.append(h('div', { cls: 'ex-hero' }, h('figure', { cls: 'diag-hero cda-video-brincadeira' }, video)))
   }
 

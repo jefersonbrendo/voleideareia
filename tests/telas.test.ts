@@ -415,6 +415,10 @@ describe('módulo Brincadeiras', () => {
     expect(video.getAttribute('poster')).toBe(b.capa)
     expect(video.getAttribute('preload')).toBe('none')
     expect(video.hasAttribute('playsinline')).toBe(true)
+    expect(video.muted).toBe(true)
+    video.muted = false
+    video.dispatchEvent(new Event('volumechange'))
+    expect(video.muted).toBe(true)
     ;(tela.querySelector('[data-k="variar"]') as HTMLElement).click()
     for (const v of b.variacoes) expect(tela.textContent).toContain(v)
     expect(tela.textContent).toContain(b.dica)
