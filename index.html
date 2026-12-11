@@ -1375,9 +1375,13 @@ body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 }
 
 
-/* Hide exercise counts on home tab */
-.page-home .sec-tile-count,
-.page-home .chip-count {
+/* Esconde toda contagem de exercícios/jogos — o cliente não precisa saber a quantidade por aba */
+.sec-tile-count,
+.sec-count,
+.chip-count,
+.comp-group-count,
+.grupo-nivel small,
+#search-count-label {
   display: none !important;
 }
 
@@ -1907,7 +1911,7 @@ function createHeader(type, payload) {
 
     var ctxBox = document.createElement('div');
     ctxBox.className = 'hdr-ctx-box';
-    ctxBox.innerHTML = '<span class="hdr-ctx-title">' + (payload.title || 'Módulo de Treino') + '</span><span class="hdr-ctx-sub"><span class="hdr-pill-badge" style="background:#FF9F1C; color:#000;">MÓDULO ' + (payload.num || '01') + '</span>' + (payload.count ? '<span>• ' + payload.count + ' Exercícios</span>' : '') + '</span>';
+    ctxBox.innerHTML = '<span class="hdr-ctx-title">' + (payload.title || 'Módulo de Treino') + '</span><span class="hdr-ctx-sub"><span class="hdr-pill-badge" style="background:#FF9F1C; color:#000;">MÓDULO ' + (payload.num || '01') + '</span>' + '' + '</span>';
     header.appendChild(ctxBox);
 
     var themeBtnSec = makeBtn(themeIcon(), 'Alternar tema', function() {
@@ -1942,7 +1946,7 @@ function createHeader(type, payload) {
   } else if (type === 'buscar') {
     var ctxBoxB = document.createElement('div');
     ctxBoxB.className = 'hdr-ctx-box';
-    ctxBoxB.innerHTML = '<span class="hdr-ctx-title">Buscar Exercícios</span><span class="hdr-ctx-sub"><span class="hdr-pill-badge" style="background:#FF9F1C; color:#000;">CATÁLOGO</span><span>• 240 Treinos Práticos</span></span>';
+    ctxBoxB.innerHTML = '<span class="hdr-ctx-title">Buscar Exercícios</span><span class="hdr-ctx-sub"><span class="hdr-pill-badge" style="background:#FF9F1C; color:#000;">CATÁLOGO</span></span>';
     header.appendChild(ctxBoxB);
 
     var themeBtnB = makeBtn(themeIcon(), 'Alternar tema', function() {
@@ -2139,8 +2143,8 @@ function resumoNiveis(n) {
   const all = EX.filter(e => e.secao === n);
   const c = v => all.filter(e => e.nivel === v).length;
   const partes = [['Iniciante', 'iniciante'], ['Intermediário', 'intermediário'], ['Avançado', 'avançado']]
-    .filter(([v]) => c(v)).map(([v, l]) => `${c(v)} ${l}`);
-  return `${all.length} exercícios: ${partes.join(', ')}`;
+    .filter(([v]) => c(v)).map(([v]) => v);
+  return partes.join(' · ');
 }
 function renderSecao(n) {
   const frag = document.createDocumentFragment();
@@ -2228,7 +2232,7 @@ function renderEx(num) {
   const material = cleanMaterial(ex.material);
   page.insertAdjacentHTML('beforeend', `
     <div class="progresso">
-      <div class="progresso-txt"><span>Exercício ${idx + 1} de ${secExs.length} em ${secNome}</span><span>${ex.codigo}</span></div>
+      <div class="progresso-txt"><span>Exercício ${idx + 1} em ${secNome}</span><span>${ex.codigo}</span></div>
       <div class="progresso-barra"><i style="width:${(idx + 1) / secExs.length * 100}%"></i></div>
     </div>
     <div class="ex-hero">${fotoSlot('ex-' + num, 'Foto do exercício')}
@@ -2380,7 +2384,7 @@ function renderBuscar() {
   // Meta bar showing count
   const metaBar = document.createElement('div');
   metaBar.className = 'search-meta-bar';
-  metaBar.innerHTML = '<span id="search-count-label">240 exercícios disponíveis</span><span>Filtro por nível:</span>';
+  metaBar.innerHTML = '<span id="search-count-label"></span><span>Filtro por nível:</span>';
   page.appendChild(metaBar);
 
   // Level chips
@@ -2871,7 +2875,7 @@ function renderCompeticao() {
 
   const hero = e('div', {cls:'comp-hero'});
   hero.appendChild(e('h1', {cls:'comp-hero-title'}, 'Jogos de Competição'));
-  hero.appendChild(e('p', {cls:'comp-hero-sub'}, JOGOS_COMP.length + ' jogos com pontuação especial para treinar sob pressão. Escolha um e toque em "Usar no Placar".'));
+  hero.appendChild(e('p', {cls:'comp-hero-sub'}, 'Jogos com pontuação especial para treinar sob pressão. Escolha um e toque em "Usar no Placar".'));
   page.appendChild(hero);
 
   const cats = [...new Set(JOGOS_COMP.map(j=>j.cat))];
@@ -3115,7 +3119,7 @@ function renderJogoComp(id) {
   page.className = 'page ex-page';
   page.insertAdjacentHTML('beforeend', `
     <div class="progresso">
-      <div class="progresso-txt"><span>Jogo ${gi + 1} de ${doGrupo.length} em ${escHtml(jogo.cat)}</span><span>${jogo.pts} pts</span></div>
+      <div class="progresso-txt"><span>Jogo ${gi + 1} em ${escHtml(jogo.cat)}</span><span>${jogo.pts} pts</span></div>
       <div class="progresso-barra"><i style="width:${(gi + 1) / doGrupo.length * 100}%;background:${cor}"></i></div>
     </div>
     <div class="ex-hero">

@@ -65,7 +65,7 @@ function desenharLista(destino: HTMLElement): void {
 
 export function renderListaTreinoCasa(modulo: ModuloConfig): DocumentFragment {
   const frag = document.createDocumentFragment()
-  frag.append(cabecalho({ titulo: modulo.nome, etiqueta: 'BÔNUS', detalhe: `• ${TREINO_CASA.length} exercícios`, voltarPara: 'home' }))
+  frag.append(cabecalho({ titulo: modulo.nome, etiqueta: 'BÔNUS', voltarPara: 'home' }))
 
   const usadas = CATEGORIAS_CASA.filter((c) => TREINO_CASA.some((e) => e.categoria === c))
   const faixa = h('div', { cls: `secao-band ${modulo.cor}` },
@@ -73,7 +73,7 @@ export function renderListaTreinoCasa(modulo: ModuloConfig): DocumentFragment {
       h('span', { cls: 'secao-band-ico', html: svg(modulo.icone) }),
       h('div', null,
         h('h2', { cls: 'secao-band-nome' }, modulo.nomeCurto),
-        h('p', { cls: 'secao-band-resumo' }, `${TREINO_CASA.length} exercícios: ${usadas.join(', ')}`),
+        h('p', { cls: 'secao-band-resumo' }, `Inclui: ${usadas.join(', ')}`),
       ),
     ),
   )
@@ -155,7 +155,7 @@ export function renderExercicioCasa(ctx: Contexto, modulo: ModuloConfig, id: str
       <div class="progresso-txt"><span></span><span>Treino em Casa</span></div>
       <div class="progresso-barra"><i style="width:${((posicao + 1) / daCategoria.length) * 100}%"></i></div>
     </div>`)
-  page.querySelector('.progresso-txt span')!.textContent = `Exercício ${posicao + 1} de ${daCategoria.length} em ${ex.categoria}`
+  page.querySelector('.progresso-txt span')!.textContent = `Exercício ${posicao + 1} em ${ex.categoria}`
 
   page.append(
     h('h2', { cls: 'ex-titulo' }, ex.nome),

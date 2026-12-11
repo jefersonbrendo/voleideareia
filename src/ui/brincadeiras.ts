@@ -35,11 +35,11 @@ function cartaoDaBrincadeira(b: Brincadeira): HTMLElement {
 
 export function renderListaBrincadeiras(modulo: ModuloConfig): DocumentFragment {
   const frag = document.createDocumentFragment()
-  frag.append(cabecalho({ titulo: modulo.nome, etiqueta: 'BÔNUS', detalhe: `• ${BRINCADEIRAS.length} brincadeiras`, voltarPara: 'home' }))
+  frag.append(cabecalho({ titulo: modulo.nome, etiqueta: 'BÔNUS', voltarPara: 'home' }))
   frag.append(h('div', { cls: 'page', style: 'padding-bottom:80px' },
     h('div', { cls: 'comp-hero' },
       h('h1', { cls: 'comp-hero-title' }, 'Brincadeiras e Jogos'),
-      h('p', { cls: 'comp-hero-sub' }, `${BRINCADEIRAS.length} brincadeiras prontas para uma aula diferente. Escolha uma e veja como montar e jogar.`),
+      h('p', { cls: 'comp-hero-sub' }, `Brincadeiras prontas para uma aula diferente. Escolha uma e veja como montar e jogar.`),
     ),
     h('div', { cls: 'comp-cards' }, ...BRINCADEIRAS.map(cartaoDaBrincadeira)),
   ))
@@ -61,7 +61,7 @@ export function renderBrincadeira(ctx: Contexto, modulo: ModuloConfig, id: strin
       <div class="progresso-txt"><span></span><span>Brincadeiras</span></div>
       <div class="progresso-barra"><i style="width:${((indice + 1) / BRINCADEIRAS.length) * 100}%;background:${COR}"></i></div>
     </div>`)
-  page.querySelector('.progresso-txt span')!.textContent = `Brincadeira ${indice + 1} de ${BRINCADEIRAS.length}`
+  page.querySelector('.progresso-txt span')!.textContent = `Brincadeira ${indice + 1}`
 
   if (b.video) {
     // preload 'none': o vídeo só baixa quando a pessoa toca no play (a capa aparece antes).

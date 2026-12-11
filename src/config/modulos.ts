@@ -61,7 +61,7 @@ export const MODULOS: readonly ModuloConfig[] = [
     nome: 'Treino em Casa para Alunos',
     nomeCurto: 'Treino em Casa',
     descricao:
-      'Passe treino para seus alunos fazerem em casa sem precisar montar nada: mais de 100 exercícios prontos para enviar.',
+      'Passe treino para seus alunos fazerem em casa sem precisar montar nada: exercícios prontos para enviar.',
     icone: '<path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><polyline points="9 22 9 13 15 13 15 22"/>',
     cor: 'g-jogo',
     rota: 'casa',
